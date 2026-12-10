@@ -91,7 +91,7 @@ void applyConvolution(const int (&inputImage)[ROWS+2][COLS+2], int (&outputImage
     // Apply convolution
     for (int i = 0; i < ROWS; i++) {
         for (int j = 0; j < COLS; j++) {
-            int sum = 0;
+            float sum = 0;
             for (int ki = -1; ki <= 1; ki++) {
                 for (int kj = -1; kj <= 1; kj++) {
                     int ni = i + 1 + ki;
