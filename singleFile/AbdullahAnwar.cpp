@@ -40,7 +40,6 @@ void genImage(int (&image)[ROWS+2][COLS+2]) { // Use a reference to a 2D array t
             image[i+1][j+1] = rand() % 256; // Generate a random value between 0 and 255
         }
     }
-    cout << "\33[32m" << "Image generated successfully." << "\33[0m" << endl;
 }
 
 //function to display the image in the console
@@ -126,6 +125,7 @@ int main()
             isImageGenerated = true;
             cout << "\33[32m" << "Image generated successfully." << "\33[0m" << endl;
             genImage(primaryImage);
+            isConvolutionApplied = false; // Reset convolution applied status when a new image is generated
             break;
         case DISPLAYORIGINALIMAGE:
             if (!isImageGenerated)

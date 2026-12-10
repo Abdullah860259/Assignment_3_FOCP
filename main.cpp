@@ -126,6 +126,7 @@ int main()
         {
         case GENERATEIMAGE:
             isImageGenerated = true;
+            isConvolutionApplied = false;
             cout << "\33[32m" << "Image generated successfully." << "\33[0m" << endl;
             genImage(primaryImage);
             break;
