@@ -1,1 +1,0 @@
-g++ -IInclude main.cpp src/console.cpp src/filters.cpp -o app
