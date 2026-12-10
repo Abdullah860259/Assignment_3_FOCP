@@ -4,22 +4,27 @@
 #include "./Include/console.h"
 using namespace std;
 
-void genImage(int image[5][5], int rows = 5, int cols = 5) {
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
+#define ROWS 5
+#define COLS 5
+
+void genImage(int image[ROWS][COLS]) {
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
             image[i][j] = rand() % 256; // Generate a random value between 0 and 255
         }
     }
+    cout << "\33[32m" << "Image generated successfully." << "\33[0m" << endl;
 }
 
-void displayImage(int image[5][5], int rows = 5, int cols = 5) {
-    cout << "Image:\n";
-    for (int i = 0; i < 5; i++) {
-        for (int j = 0; j < 5; j++) {
-            cout << setw(4) << image[i][j] << " "; // Print each pixel value with a width of 4
+void displayImage(const int image[ROWS][COLS], int rows = 5, int cols = 5) {
+    cout << "Image:\n\n";
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            cout << "\33[32m" << setw(4) << image[i][j] << " " << "\33[0m"; // Print each pixel value with a width of 4
         }
         cout << endl;
     }
+    cout << endl;
 }
 
 int main()
@@ -28,9 +33,9 @@ int main()
     bool isImageGenerated = false;
     bool isFilterSelected = false;
     bool isConvolutionApplied = false;
-    const int rows = 5;
-    const int cols = 5;
-    int primaryImage[rows][cols] = {0}; // Initialize a 5x5 image with zeros
+    filters selectedFilter = AVERAGE; // Default filter selection
+    int filteredImage[ROWS][COLS] = {0}; // Initialize a 5x5 filtered image with zeros
+    int primaryImage[ROWS][COLS] = {0}; // Initialize a 5x5 image with zeros
     while (true)
     {
         displayMenu();
@@ -39,7 +44,7 @@ int main()
         {
         case GENERATEIMAGE:
             isImageGenerated = true;
-            genImage(primaryImage, rows, cols);
+            genImage(primaryImage);
             break;
         case DISPLAYORIGINALIMAGE:
             if (!isImageGenerated)
@@ -47,7 +52,7 @@ int main()
                 cout << "\33[31m" << "Please generate an image first." << "\33[0m" << endl;
                 break;
             }
-            displayImage(primaryImage, rows, cols);
+            displayImage(primaryImage);
             break;
         case SELECTFILTER:
             if (!isImageGenerated)
@@ -55,6 +60,12 @@ int main()
                 cout << "\33[31m" << "Please generate an image first." << "\33[0m" << endl;
                 break;
             }
+            selectedFilter = getFilterChoice();
+            if (selectedFilter == INVALIDFILTER) {
+                cout << "\33[31m" << "Invalid filter choice." << "\33[0m" << endl;
+                break;
+            }
+            cout << "\33[32m" << "Filter selected." << "\33[0m" << endl;
             isFilterSelected = true;
             break;
         case APPLYCONVOLUTION:
@@ -66,9 +77,17 @@ int main()
             isConvolutionApplied = true;
             break;
         case SHOWFILTEREDIMAGE:
+            if(!isConvolutionApplied)
+            {
+                cout << "\33[31m" << "Please apply convolution first." << "\33[0m" << endl;
+                break;
+            }
+            displayImage(filteredImage);
             break;
         case EXIT:
             cout << "\33[32m" << "Exiting the program." << "\33[0m" << endl;
+            cout << "\33[32m" << "Thank you for using the program!" << "\33[0m" << endl;
+            cout << "\33[32m" << "BUILT BY ABDULLAH ANWAR" << "\33[0m" << endl;
             return 0;
         default:
             printDefaultMessage();

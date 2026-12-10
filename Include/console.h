@@ -12,6 +12,15 @@ enum menu1
     EXIT
 };
 
+enum filters 
+{
+    INVALIDFILTER = -1,
+    AVERAGE = 1,
+    SHARPEN,
+    EDGEDETECTION
+};
+
 void displayMenu();
 void printDefaultMessage();
 menu1 getUserChoice();
+filters getFilterChoice();
