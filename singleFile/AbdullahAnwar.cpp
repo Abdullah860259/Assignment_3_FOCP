@@ -100,7 +100,7 @@ void applyConvolution(const int (&inputImage)[ROWS+2][COLS+2], int (&outputImage
                     }
                 }
             }
-            outputImage[i+1][j+1] = max(0, min(255, sum)); // Clamp the value to be between 0 and 255
+            outputImage[i+1][j+1] = max(0, min(255, static_cast<int>(sum)));
         }
     }
 }
